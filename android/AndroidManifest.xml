@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.multijeux">
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <!-- scanner le QR code d'une partie, demandé seulement à ce moment-là -->
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
   <!-- mise à jour intégrée : proposer l'installation, toujours confirmée par Android -->
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <application android:label="Kijou" android:icon="@mipmap/icone" android:theme="@style/Plein" android:allowBackup="true" android:hardwareAccelerated="true" android:usesCleartextTraffic="false">

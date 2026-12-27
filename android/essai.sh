@@ -10,7 +10,7 @@ adb shell am start -W -n fr.multijeux/.Jeu; sleep 25; vivante "ouverture"; cap 1
 # Un jeu, repéré sur l'écran (Pixel 6 : 1080 x 2400)
 adb shell input swipe 540 1900 540 900 400; sleep 3; cap 2-defile
 adb shell input tap 540 1300; sleep 6; cap 3-jeu; sleep 25; cap 4-jeu; vivante "jeu"
-adb shell input keyevent BACK; sleep 1; vivante "un seul retour ne quitte pas"; cap 5-retour
+for _ in 1 2 3; do adb shell input keyevent BACK; sleep 3; done; vivante "le retour ne quitte pas"; cap 5-retour
 adb shell am force-stop fr.multijeux; adb shell am start -W -a android.intent.action.VIEW -d "https://shadoow111.github.io/kijou/?join=ABCDE" fr.multijeux; sleep 12; vivante "lien d'invitation"; cap 6-lien
 adb shell am force-stop fr.multijeux; adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell am start -W -n fr.multijeux/.Jeu; sleep 12; vivante "hors ligne"; cap 7-hors-ligne

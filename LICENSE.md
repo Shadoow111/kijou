@@ -80,4 +80,4 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 ## Third-party components (not part of the license above)
 
-PeerJS (MIT) and the fonts loaded from Google Fonts keep their own licenses.
+PeerJS (MIT), jsQR (Apache 2.0, `js/lib/jsQR-LICENSE.txt`) and the fonts loaded from Google Fonts keep their own licenses.

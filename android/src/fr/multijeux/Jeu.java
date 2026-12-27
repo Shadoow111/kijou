@@ -1,8 +1,10 @@
 package fr.multijeux;
 
 import android.app.Activity;
+import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
@@ -11,6 +13,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -29,6 +32,7 @@ public class Jeu extends Activity {
   private long retour;
   private boolean secours, proposee, voulue;
   private MiseAJour maj;
+  private PermissionRequest photo;
 
   @Override protected void onCreate(Bundle etat) {
     super.onCreate(etat);
@@ -64,7 +68,18 @@ public class Jeu extends Activity {
     s.setTextZoom(100); // la mise en page des jeux ne suit pas la taille de police du téléphone
     s.setUserAgentString(s.getUserAgentString() + " MultiJeuxApp");
     s.setCacheMode(enLigne() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
-    web.setWebChromeClient(new WebChromeClient());
+    web.setWebChromeClient(new WebChromeClient() {
+      /** Seul l'appareil photo, et seulement pour le site des jeux. */
+      @Override public void onPermissionRequest(PermissionRequest r) {
+        boolean video = r.getResources().length == 1 && PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r.getResources()[0]);
+        if (!video || !HOTE.equals(r.getOrigin().getHost()) || !"https".equals(r.getOrigin().getScheme())) { r.deny(); return; }
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { r.grant(r.getResources()); return; }
+        if (photo != null) photo.deny();
+        photo = r;
+        requestPermissions(new String[] { Manifest.permission.CAMERA }, 1);
+      }
+      @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (photo == r) photo = null; }
+    });
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         if (!r.isForMainFrame() || duSite(r.getUrl()) && !r.getUrl().getPath().endsWith(".apk")) return false;
@@ -134,9 +149,18 @@ public class Jeu extends Activity {
   @Override protected void onResume() { super.onResume(); web.onResume(); maj.reprendre(); }
   @Override protected void onDestroy() { maj.fermer(); web.destroy(); super.onDestroy(); }
 
-  /** Un retour accidentel ne doit pas faire perdre la partie. */
+  @Override public void onRequestPermissionsResult(int code, String[] noms, int[] reponses) {
+    PermissionRequest r = photo; photo = null;
+    if (r == null) return;
+    if (reponses.length > 0 && reponses[0] == PackageManager.PERMISSION_GRANTED) r.grant(r.getResources()); else r.deny();
+  }
+
+  /** Le site ferme sa fenêtre ou revient au choix des jeux ; à l'accueil, un deuxième appui quitte l'appli. */
   @SuppressWarnings("deprecation")
   @Override public void onBackPressed() {
+    web.evaluateJavascript("!!(window.GM && GM.Retour && GM.Retour.natif())", fait -> { if (!"true".equals(fait)) quitter(); });
+  }
+  private void quitter() {
     long t = System.currentTimeMillis();
     if (t - retour < 2500) { finish(); return; }
     retour = t;

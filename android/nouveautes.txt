@@ -1,1 +1,2 @@
-MultiJeux s’appelle maintenant Kijou, à l’adresse shadoow111.github.io/kijou
+Le bouton Retour ramène au choix des jeux au lieu de quitter
+Scanne le QR code d’une partie pour la rejoindre

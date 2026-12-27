@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2D44D0">
-  <title>Kijou : 52 jeux entre amis</title>
+  <title>Kijou</title>
+  <meta name="application-name" content="Kijou">
+  <meta name="apple-mobile-web-app-title" content="Kijou">
+  <link rel="manifest" href="manifeste.webmanifest">
   <meta name="description" content="Soixante jeux multijoueurs gratuits dans le navigateur : adresse, tir, réflexion, soirée. Entre amis, avec des inconnus ou contre des bots.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FF4D6D'/><path d='M30 30L70 70M70 30L30 70' stroke='white' stroke-width='12' stroke-linecap='round'/></svg>">
   <!-- CSP : seuls ce site, PeerJS (unpkg + serveur 0.peerjs.com), Google Fonts et l'intégration YouTube de la farce sont autorisés. -->
@@ -38,6 +41,7 @@
       <form id="joinForm" autocomplete="off">
         <input id="joinCode" maxlength="5" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="Code" aria-label="Code de la partie">
         <button type="submit" class="dark">Rejoindre</button>
+        <button type="button" id="scanBtn" class="dark">Scanner un QR</button>
       </form>
       <button type="button" id="editBtn" class="dark">Éditeur de cartes et de mots</button>
       <div id="passBox" hidden>
@@ -412,6 +416,8 @@
 <script src="js/profil.js" defer></script>
 <script src="js/hub.js" defer></script>
 <script src="js/extras.js" defer></script>
+<script src="js/retour.js" defer></script>
+<script src="js/scan.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

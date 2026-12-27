@@ -501,3 +501,5 @@ button.ll-c:hover, .ll-c.on { transform: translateY(-8px); } .soir button.ll-c.o
 #arcade.manette #ahud .ac.me, #arcade.manette #ahud .ac.me span { max-width: none; overflow: visible; }
 #arcade.manette #apad { inset: auto 0 calc(9vh + var(--sb)) 0; } #arcade.manette .pad-dir { transform: scale(1.32); transform-origin: left bottom; } #arcade.manette .pad-act { transform: scale(1.3); transform-origin: right bottom; width: 150px; }
 @media (orientation: landscape) { #arcade.manette #apad { bottom: calc(18px + var(--sb)); } #arcade.manette .pad-dir { left: 34px; transform: scale(1.5); } #arcade.manette .pad-act { right: 34px; transform: scale(1.5); } #arcade.manette #ahud { top: calc(8px + var(--st)); } #arcade.manette #ainfo { top: calc(60px + var(--st)) !important; left: 30% !important; right: 30% !important; } }
+.p-salon.petit .qr { width: 104px; } .p-salon.petit { gap: 14px; } .p-salon.petit p { font-size: 15px; }
+.scan video { display: block; width: min(420px, 100%); aspect-ratio: 1; object-fit: cover; margin: 14px auto; border-radius: 16px; background: #000; }

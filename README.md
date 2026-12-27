@@ -20,7 +20,8 @@ Les places libres sont jouées par des bots, dont l'hôte peut choisir le niveau
 - **L'hôte peut partir** : il choisit qui prend la suite, ou laisse le bouton « Claim » au premier volontaire. La partie continue, scores compris. S'il disparaît sans prévenir, « Claim » est proposé aux autres après quelques secondes.
 - **Page rechargée, connexion coupée** : chacun retrouve sa place, l'hôte aussi. Un bot ne joue à la place d'un absent qu'au bout de 8 secondes.
 - **Vote du prochain jeu** et **mode salon** (la partie sur l'ordinateur, les téléphones en manettes) : deux cases à cocher par l'hôte dans la boîte de sa partie.
-- **QR code** pour rejoindre une partie.
+- **QR code** pour rejoindre une partie : affiché dès la création, à viser avec l’appareil photo ou avec « Scanner un QR » dans l’appli.
+- **Bouton Retour du téléphone** : ferme la fenêtre ouverte ou ramène au choix des jeux (`js/retour.js`, essai `tests/retour.js`).
 - **Profil** : victoires et jeux favoris (l'étoile des vignettes les met en haut de la liste). Pas d'inscription : il est gardé dans le navigateur, et passe sur un autre appareil par un lien ou un QR code.
 
 ## Les jeux

@@ -1,0 +1,10 @@
+{
+  "id": "./", "name": "Kijou", "short_name": "Kijou", "lang": "fr",
+  "description": "Des jeux multijoueurs gratuits, entre amis ou contre des bots.",
+  "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#2D44D0", "theme_color": "#2D44D0",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
