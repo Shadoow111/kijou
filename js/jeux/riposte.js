@@ -207,6 +207,7 @@ void main(){vec3 d=normalize(F+X*u.x+Y*u.y);float z=max(d.z,0.);vec3 c=mix(S1,S0
     const cp = Math.cos(P), sp = Math.sin(P); gun(AK[o.w] || 'fusil', (k, f, s, z, x, y, h, c, p) => { const F = F0 + f * cp + z * sp, Z = 1.12 + T - f * sp + z * cp; b(k, F, s - 0.12, Z, x, y, h, c, (p || 0) - P); }, li);
     if (o.r) { const W = (f, s, z) => [o.x + ca * f - sa * s, o.y + sa * f + ca * s, o.z + z], G3 = ([f, s, z]) => W(F0 + f * cp + z * sp, -0.12 - s, 1.12 + T - f * sp + z * cp), k = recharge(o.r), M = G3(k.main), E0 = W(0, 0.265, 1.2 + T), C0 = [(E0[0] + M[0]) / 2, (E0[1] + M[1]) / 2, (E0[2] + M[2]) / 2 - 0.1]; bras(R, E0, C0, 0.12, tis); bras(R, C0, M, 0.1, PB); R.put('S', ...M, 0.12, 0.12, 0.12, GA); if (k.pat) patate(R, ...G3(k.pat), o.a, -P, 0.95); }
   }
+  GM.R3D = { glInit, camM }; // moteur 3D partagé avec Radeau à la Dérive
   /** Portrait d'une tenue sur fond transparent (sert à fabriquer img/riposte, voir tests/tenues.js). */
   GM.Tenues.portrait = (id, w, h) => {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: true }); const R = glInit(cv, R3.get('port')), gl = R.gl;

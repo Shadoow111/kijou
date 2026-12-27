@@ -1,6 +1,6 @@
 # Kijou
 
-Quarante-six jeux multijoueurs dans le navigateur, sans installation ni compte : entre amis, avec des inconnus ou contre des bots.
+Cinquante-neuf jeux multijoueurs dans le navigateur, sans installation ni compte : entre amis, avec des inconnus ou contre des bots.
 
 **Jouer :** https://shadoow111.github.io/kijou/
 
@@ -33,6 +33,8 @@ Troisième fournée : Le Téléphone Dessiné, Sur la Même Longueur, Le Grand B
 
 Ensuite quatre jeux de société : Loup-garou (4 à 18 joueurs ; mode Classique à 28 cartes, ou Lune Rousse avec six personnages inédits et quatre scénarios ; l'hôte les fait glisser entre « En jeu » et « Pas en jeu », composition conseillée selon le nombre de joueurs, points de règle discutés en réglages), Love Letter (autour d'une table, la carte se pioche), Codenames (1 289 mots) et Time's Up (trois manches ; à distance avec un pantin ou en vocal, ou côte à côte dans la même pièce). La barre de recherche de l'accueil retrouve un jeu malgré une faute de frappe.
 
+Six nouveautés originales : **Dominos** (double-six, avec ou sans pioche, seul ou par équipes), **Le Banquet des Baratineurs** (bluff aux cartes ou aux dés, et des tasses dont une au piment), **Le Procès** (affaires absurdes, avocats, jury et témoins peu fiables), **Tour Bancale** (objets ridicules à empiler, moteur physique maison), **Le Casse du Musée** (voleurs contre gardien, caméras et robots) et **Radeau à la Dérive** (survie en équipe, vue de dessus ou 3D).
+
 À jouer seul aussi : contre-la-montre du Grand Prix du Salon (fantôme du meilleur tour, classement derrière le bouton podium) et problèmes d'échecs (mats en 1, 2 ou 3 coups). Au Pictionnary, au Pendu et au Petit Bac, l'hôte peut écrire ses mots ou ses catégories.
 
 Dans Riposte, chacun choisit sa tenue dans le salon (16, une différente par joueur). Tenues : `js/jeux/riposte-skins.js` ; leurs images se refont avec `node tests/tenues.js`.
@@ -43,7 +45,7 @@ L’accueil se filtre par catégorie (action, réflexion, soirée, à deux…).
 
 ## Riposte
 
-Six modes : chacun pour soi, équipes, contrôle de zone en solo ou en équipe, capture du drapeau, course à l'armement. Cinq cartes (le port, l'étang, le building et son toit, les ruelles, l'ancien port) et trois cartes réservées au drapeau. Tir à la tête ×1,5, lance-roquettes, lance patate (tir en cloche, 58 PV à bout portant jusqu'à 100 de très loin, ×1,5 à la tête, 4 s de recharge), bonus rares, temps de recharge réglable, 2 s d'invulnérabilité à la réapparition.
+Six modes : chacun pour soi, équipes, contrôle de zone en solo ou en équipe, capture du drapeau, course à l'armement. Six cartes (le port, l'étang, le building et son toit, les ruelles, l'ancien port, le supermarché) et trois cartes réservées au drapeau. Tir à la tête ×1,5, lance-roquettes, lance patate (tir en cloche, 58 PV à bout portant jusqu'à 100 de très loin, ×1,5 à la tête, 4 s de recharge), bonus rares, temps de recharge réglable, 2 s d'invulnérabilité à la réapparition.
 
 ## Éditeur de carte
 

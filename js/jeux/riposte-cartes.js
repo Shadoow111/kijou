@@ -1,4 +1,4 @@
-/* Riposte : le monde en volumes (collisions, tirs, chemins des bots) et les huit cartes. Aucun accès à la page ici. */
+/* Riposte : le monde en volumes (collisions, tirs, chemins des bots) et les neuf cartes. Aucun accès à la page ici. */
 (function () {
   'use strict';
   const { GM } = window, U = GM.U, C = 2, RAY = 0.34, HT = 1.75, STEP = 0.42, GRAV = 20, JUMP = 7.1;
@@ -173,6 +173,40 @@
       for (const [s, y, f] of ESC) { const x = s ? X1 + 0.3 : X0 - 1.9, z = f * F, c = [0.30, 0.33, 0.40]; m.add(x, y, z - 0.12, 1.6, 2.2, 0.12, c, 0); stair(x, y + 2, z, 1.6, true, c); m.add(x, y + 7, z + F - 0.12, 1.6, 2, 0.12, c, 0); const o = s ? x + 1.6 : x - 0.1; m.add(o, y - 0.1, z - 0.2, 0.1, 9.2, F * 2 + 0.2, c, 0, INV | VERRE); m.add(x, y - 0.12, z, 1.6, 0.1, F * 2, c, 0, INV | VERRE); m.add(x, y + 9, z, 1.6, 0.1, F * 2, c, 0, INV | VERRE); for (let k = 0; k < 10; k++) m.add(o + 0.02, y + k, z + (k < 2 ? 0 : k > 6 ? F : (k - 2) * 0.64), 0.06, 0.06, 1, c, 0, DECOR); m.add(o, y, z + 1, 0.08, 2.1, 0.07, c, 0, DECOR); m.add(o, y + 7, z + F + 1, 0.08, 2, 0.07, c, 0, DECOR); }
       m.add(-60, -60, -0.35, 160, 150, 0.02, [0.55, 0.57, 0.60], 6, DECOR); const R = U.seeded(3); for (let k = 0; k < 26; k++) { const a = k / 26 * 6.283, d = 48 + R() * 26, w = 9 + R() * 7; m.add(17 + Math.cos(a) * d - w / 2, 13 + Math.sin(a) * d - w / 2, -0.35, w, w, 10 + R() * 26, [K.creme, K.gris, K.ocre, [0.6, 0.7, 0.8]][k % 4], 5, DECOR); }
       m.spawn = (n) => { const k = n.z / F; return Math.abs(k - Math.round(k)) < 0.01 && n.x > 9.2 && n.x < 29.6; }; return m;
+    },
+    /* Le Supermarché : rayons remplis, surgelés au centre, caisses à l'entrée, réserve au fond et bureau du directeur en mezzanine. */
+    supermarche() {
+      const W = 48, H = 36, m = new World({ W, H, sky: [[0.40, 0.68, 0.95], [0.90, 0.95, 0.99]], zone: [24, 17, 0, 4], fog: [40, 130] }), R = U.seeded(11), blanc = [0.92, 0.93, 0.93], tole = [0.76, 0.79, 0.82], lait = [0.97, 0.95, 0.90];
+      const PROD = [[0.88, 0.28, 0.25], [0.95, 0.72, 0.22], [0.25, 0.55, 0.82], [0.35, 0.68, 0.38], [0.93, 0.50, 0.22], [0.62, 0.42, 0.75], [0.95, 0.92, 0.85], [0.92, 0.52, 0.66]], T = [K.rouge, K.bleu, K.vert, K.orange, [0.55, 0.40, 0.70], K.jaune];
+      m.add(0, 0, -1, W, H, 1, [0.70, 0.71, 0.68], 6); m.wall(5.2, blanc, 0); m.add(0.5, 0.52, 3.3, W - 1, 0.06, 0.5, K.vert, 0, DECOR); m.add(0.5, H - 0.58, 3.3, W - 1, 0.06, 0.5, K.vert, 0, DECOR);
+      for (let x = 6; x < W; x += 9) m.add(x, 0.5, 5.1, 0.3, H - 1, 0.35, tole, 0, DECOR); for (let x = 5; x < W - 3; x += 9) for (const y of [9, 17, 25]) m.add(x, y, 4.9, 2.6, 0.35, 0.08, [1.25, 1.25, 1.18], 8, DECOR); // charpente et néons sous la verrière
+      /** Un rayon garni des deux côtés. al : allongé selon y. */
+      const rayon = (x, y, L, c) => {
+        m.add(x, y, 0, 1.2, L, 2.15, tole, 0, INV); m.add(x + 0.55, y, 0, 0.1, L, 2.1, tole, 0, DECOR); m.add(x, y, 0, 1.2, L, 0.16, K.fonce, 0, DECOR); m.add(x - 0.02, y, 2.12, 1.24, L, 0.07, c, 0, DECOR);
+        for (const e of [y, y + L - 0.08]) m.add(x, e, 0, 1.2, 0.08, 2.15, c, 0, DECOR);
+        for (const z of [0.16, 0.8, 1.45]) { if (z > 0.2) m.add(x + 0.03, y, z - 0.05, 1.14, L, 0.05, blanc, 0, DECOR); for (const s of [0, 1]) for (let v = y + 0.14; v < y + L - 0.5;) { const l = 0.45 + R() * 0.75, k = PROD[Math.floor(R() * 8)], d = Math.min(l, y + L - 0.12 - v); m.add(x + (s ? 0.68 : 0.1), v, z, 0.42, d - 0.05, 0.3 + R() * 0.24, k, 0, DECOR); v += l; } }
+      };
+      const xs = [8, 12.6, 17.2, 29.6, 34.2, 38.8]; xs.forEach((x, i) => { rayon(x, 9.5, 6, T[i]); rayon(x, 18.5, 6, T[i]); m.add(x - 0.4, 16.6, 3.6, 2, 0.06, 0.7, T[i], 0, DECOR); m.add(x - 0.3, 16.58, 3.85, 1.8, 0.02, 0.2, blanc, 8, DECOR); });
+      // Surgelés : bacs bas, on saute dessus
+      for (const y of [10, 21]) { m.add(22, y, 0, 4, 2.4, 0.9, lait, 0); m.add(22.15, y + 0.15, 0.9, 3.7, 2.1, 0.04, [0.62, 0.85, 0.98], 8, DECOR); for (let k = 0; k < 4; k++) m.add(22 + k, y, 0.9, 0.06, 2.4, 0.08, tole, 0, DECOR); m.add(21.98, y - 0.02, 0.3, 4.04, 2.44, 0.18, K.bleu, 0, DECOR); }
+      const pile = (x, y, c) => { m.add(x, y, 0, 1.5, 1.5, 0.5, c, 0); m.add(x + 0.25, y + 0.25, 0.5, 1, 1, 0.45, c.map((v) => v * 1.08), 0); m.add(x + 0.5, y + 0.5, 0.95, 0.5, 0.5, 0.4, c, 0); }; pile(20.2, 14.6, K.jaune); pile(26.3, 18, K.rouge); // têtes de gondole
+      // Caisses : tapis, comptoir, écran, numéro allumé
+      for (let k = 0; k < 6; k++) { const x = 10 + k * 5; m.add(x, 4.4, 0, 1, 3, 0.95, tole, 0); m.add(x + 0.12, 4.5, 0.95, 0.76, 1.8, 0.03, K.fonce, 0, DECOR); m.add(x + 0.25, 6.7, 0.95, 0.5, 0.1, 0.42, K.fonce, 0, DECOR); m.add(x + 0.3, 6.81, 1, 0.4, 0.01, 0.32, [0.45, 0.85, 1.05], 8, DECOR); m.cyl.push([x + 0.9, 7.2, 0.95, 0.04, 1.7, K.gris]); m.add(x + 0.65, 7.1, 2.6, 0.5, 0.16, 0.42, k % 2 ? [0.4, 1.1, 0.5] : [1.2, 0.4, 0.35], 8, DECOR); }
+      m.add(16, 0.5, 0, 16, 0.12, 3.1, [0.55, 0.78, 0.92], 0, DECOR); for (let x = 16; x <= 32; x += 4) m.add(x - 0.08, 0.5, 0, 0.16, 0.2, 3.2, K.fonce, 0, DECOR); // portes vitrées
+      const chariot = (x, y) => { m.add(x, y, 0, 0.6, 0.95, 1, tole, 0, INV); m.add(x, y, 0.45, 0.6, 0.95, 0.05, tole, 0, DECOR); for (const [a, b, w, d] of [[0, 0, 0.05, 0.95], [0.55, 0, 0.05, 0.95], [0, 0, 0.6, 0.05], [0, 0.9, 0.6, 0.05]]) for (const z of [0.6, 0.76, 0.92]) m.add(x + a, y + b, z, w, d, 0.04, tole, 0, DECOR); m.add(x, y + 0.98, 1, 0.6, 0.05, 0.06, K.rouge, 0, DECOR); for (const [a, b] of [[0.05, 0.1], [0.5, 0.1], [0.05, 0.8], [0.5, 0.8]]) m.cyl.push([x + a, y + b, 0, 0.05, 0.45, K.fonce]); };
+      for (const [x, y] of [[5.5, 2.2], [6.3, 2.2], [7.1, 2.2], [41, 2.2], [41.8, 2.2], [15.4, 16.6], [32.6, 11.2], [24, 26], [36.8, 26.4]]) chariot(x, y);
+      // Fruits et légumes : étals bas à gauche
+      const FR = [[0.90, 0.30, 0.22], [0.96, 0.62, 0.20], [0.50, 0.74, 0.28], [0.96, 0.86, 0.32], [0.55, 0.30, 0.55]]; [8.5, 12.5, 17.5, 21.5].forEach((y, k) => { m.add(2.6, y, 0, 2.4, 2.8, 0.85, K.bois, 3); for (let a = 0; a < 5; a++) for (let b = 0; b < 6; b++) m.sph.push([2.88 + a * 0.46, y + 0.28 + b * 0.45, 0.95, 0.42, 0.42, 0.4, FR[(k + (b > 2 ? 2 : 0)) % 5]]); }); m.add(0.52, 8, 1.6, 0.06, 17, 1.2, [0.42, 0.66, 0.36], 0, DECOR);
+      // Boulangerie et fromages : comptoirs à droite
+      for (const [y, c] of [[9, [0.80, 0.58, 0.34]], [18, [0.93, 0.80, 0.42]]]) { m.add(43.4, y, 0, 1, 6, 1.05, K.bois, 3); for (let k = 0; k < 8; k++) m.sph.push([43.9, y + 0.45 + k * 0.72, 1.14, 0.5, 0.5, 0.32, c]); m.add(47, y - 0.5, 0, 0.5, 7, 2.4, K.bois, 3); m.add(42.9, y - 0.2, 2.9, 1.8, 6.4, 0.12, y < 12 ? K.orange : K.jaune, 0, DECOR); for (const e of [y - 0.1, y + 5.9]) m.cyl.push([44.3, e, 0, 0.06, 2.9, K.fonce]); }
+      // Réserve : cloison percée de trois passages, palettes de cartons
+      for (const [x, w] of [[0.5, 6.5], [10, 11.5], [26.5, 10.5], [41, 6.5]]) m.add(x, 28, 0, w, 0.3, 2.9, blanc, 0); m.add(0.5, 28, 2.9, W - 1, 0.3, 0.3, blanc, 0);
+      const palette = (x, y, n) => { m.add(x, y, 0, 1.5, 1.5, 0.15, K.bois, 3); m.add(x + 0.05, y + 0.05, 0.15, 1.4, 1.4, n * 0.7, [0.78, 0.60, 0.40], 3); for (let z = 1; z < n; z++) m.add(x + 0.03, y + 0.03, 0.12 + z * 0.7, 1.44, 1.44, 0.04, [0.58, 0.42, 0.28], 0, DECOR); }; for (const [x, y, n] of [[3, 33, 2], [4.7, 33, 1], [12, 29, 1], [16, 33.2, 2], [17.7, 33.2, 1], [29, 29.2, 1], [30.7, 29.2, 2]]) palette(x, y, n);
+      // Mezzanine du directeur : deux accès, une rampe par la réserve et un escalier depuis le magasin
+      m.add(36, 29, 3, 11.5, 6.5, 0.25, [0.60, 0.50, 0.42], 3); for (const [x, y] of [[36.1, 29.1], [36.1, 35], [42, 35]]) m.add(x, y, 0, 0.3, 0.3, 3, K.gris, 0); m.ramp(28, 33.3, 0, 8, 1.9, 3.25, 0, K.gris, 6); m.add(36, 29, 3.25, 0.12, 4.2, 1, [0.6, 0.8, 0.9], 0, VERRE); m.add(36, 29, 3.25, 5, 0.12, 1, [0.6, 0.8, 0.9], 0, VERRE); m.add(44, 29, 3.25, 3.5, 0.12, 1, [0.6, 0.8, 0.9], 0, VERRE);
+      m.add(41, 25.4, 3, 3, 3.6, 0.25, [0.60, 0.50, 0.42], 3); m.ramp(34, 25.9, 0, 7, 1.8, 3.25, 0, K.gris, 6); m.add(41, 25.4, 3.25, 3, 0.12, 1, [0.6, 0.8, 0.9], 0, VERRE); m.add(43.9, 25.4, 3.25, 0.12, 3.6, 1, [0.6, 0.8, 0.9], 0, VERRE);
+      m.add(43, 32, 3.25, 2.4, 1, 0.76, K.bois, 3); m.add(43.9, 32.4, 4.05, 0.7, 0.05, 0.4, K.fonce, 0, DECOR); m.add(38, 34.6, 3.25, 3, 0.7, 1.6, tole, 1);
+      m.add(-50, -50, -1.05, 150, 140, 0.04, [0.55, 0.57, 0.60], 6, DECOR); for (let k = 0; k < 20; k++) { const a = k / 20 * 6.283, d = 58 + R() * 18, w = 9 + R() * 6; m.add(24 + Math.cos(a) * d - w / 2, 18 + Math.sin(a) * d - w / 2, -1, w, w, 9 + R() * 14, [K.creme, K.gris, K.ocre][k % 3], 5, DECOR); } return m;
     },
     /* Capture : Les Ruelles du Drapeau, longues rues entre maisons. */
     cruelles() {

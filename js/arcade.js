@@ -32,7 +32,7 @@
   U.bits = (x, y) => (x < -0.35 ? K.L : x > 0.35 ? K.R : 0) | (y < -0.35 ? K.U : y > 0.35 ? K.D : 0);
 
   GM.ENG = {};
-  const COUPS = ['echecs', 'reversi', 'murs', 'navale', 'huit', 'paires', 'quicache', 'des', 'poker', 'pendu', 'puissance4']; // rediffusion coup par coup
+  const COUPS = ['echecs', 'reversi', 'murs', 'navale', 'huit', 'paires', 'quicache', 'des', 'poker', 'pendu', 'puissance4', 'dominos', 'banquet']; // rediffusion coup par coup
   GM.engine = (id, def) => { def.id = id; def.coups = COUPS.includes(id); GM.ENG[id] = def; };
 
   /** Fiche d'un jeu selon le mode choisi : touches, boutons et cadrage peuvent changer (Tetris en duel). */
