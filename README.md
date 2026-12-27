@@ -1,6 +1,6 @@
 # Kijou
 
-Cinquante-neuf jeux multijoueurs dans le navigateur, sans installation ni compte : entre amis, avec des inconnus ou contre des bots.
+Soixante jeux multijoueurs dans le navigateur, sans installation ni compte : entre amis, avec des inconnus ou contre des bots.
 
 **Jouer :** https://shadoow111.github.io/kijou/
 
@@ -34,6 +34,8 @@ Troisième fournée : Le Téléphone Dessiné, Sur la Même Longueur, Le Grand B
 Ensuite quatre jeux de société : Loup-garou (4 à 18 joueurs ; mode Classique à 28 cartes, ou Lune Rousse avec six personnages inédits et quatre scénarios ; l'hôte les fait glisser entre « En jeu » et « Pas en jeu », composition conseillée selon le nombre de joueurs, points de règle discutés en réglages), Love Letter (autour d'une table, la carte se pioche), Codenames (1 289 mots) et Time's Up (trois manches ; à distance avec un pantin ou en vocal, ou côte à côte dans la même pièce). La barre de recherche de l'accueil retrouve un jeu malgré une faute de frappe.
 
 Six nouveautés originales : **Dominos** (double-six, avec ou sans pioche, seul ou par équipes), **Le Banquet des Baratineurs** (bluff aux cartes ou aux dés, et des tasses dont une au piment), **Le Procès** (affaires absurdes, avocats, jury et témoins peu fiables), **Tour Bancale** (objets ridicules à empiler, moteur physique maison), **Le Casse du Musée** (voleurs contre gardien, caméras et robots) et **Radeau à la Dérive** (survie en équipe, vue de dessus ou 3D).
+
+**Duel de carte** (1 contre 1 ou 2 contre 2) : cinquante-deux cartes, un paquet de huit, une réserve d'élixir, deux ponts et trois tours par camp. Huit cartes évoluent, trois champions ont une capacité. Données dans `js/jeux/duel-cartes.js` (points de vie, dégâts, portées…), règles et bots dans `duel-regles.js`, dessins dans `duel-dessin.js`, écran dans `duel-ecran.js`.
 
 À jouer seul aussi : contre-la-montre du Grand Prix du Salon (fantôme du meilleur tour, classement derrière le bouton podium) et problèmes d'échecs (mats en 1, 2 ou 3 coups). Au Pictionnary, au Pendu et au Petit Bac, l'hôte peut écrire ses mots ou ses catégories.
 
