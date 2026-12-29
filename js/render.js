@@ -138,9 +138,9 @@
     }
     resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const r = this.cv.getBoundingClientRect();
-      this.W = Math.max(50, r.width);
-      this.H = Math.max(50, r.height);
+      this.cw = this.cv.clientWidth; this.ch = this.cv.clientHeight;
+      this.W = Math.max(50, this.cw);
+      this.H = Math.max(50, this.ch);
       this.dpr = dpr;
       for (const c of [this.cv, this.scene, this.mask]) { c.width = Math.round(this.W * dpr); c.height = Math.round(this.H * dpr); }
     }
@@ -246,6 +246,8 @@
       this.setDark(eff.includes('dark') && v.phase !== 'over');
       const target = this.forced || this.zoom;
       this.zoomShown += (target - this.zoomShown) * Math.min(1, dt * 8);
+      // Les barres autour du plateau changent de hauteur en cours de partie : sans nouvelle mesure, l'image est étirée et les pions deviennent ovales.
+      if (this.cv.clientWidth && (this.cv.clientWidth !== this.cw || this.cv.clientHeight !== this.ch)) this.resize();
       // Sans Nausée, on dessine directement sur le canvas visible : pas de copie plein écran à chaque image.
       const nausea = eff.includes('nausea');
       const ctx = nausea ? this.sctx : this.ctx, dpr = this.dpr;
