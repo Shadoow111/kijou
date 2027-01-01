@@ -1,4 +1,4 @@
-/* Le Mot de Trop : un ou deux infiltrés ont un mot voisin de celui des autres. Habillage : bureau de détective, dossier kraft. */
+/* Undercover : un ou deux infiltrés ont un mot voisin de celui des autres. Habillage : bureau de détective, dossier kraft. */
 (function () {
   'use strict';
   const { GM } = window, U = GM.U;
